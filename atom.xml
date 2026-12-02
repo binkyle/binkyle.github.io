@@ -3,7 +3,7 @@
   <id>https://binkyle.github.io/</id>
   <title>孤星旅记</title>
   <subtitle>Bin 的工程探索与个人记录。沿着 AUTOSAR、车载网络与底层系统的脉络，在复杂系统中寻找秩序。</subtitle>
-  <updated>2026-11-06T16:39:06.470Z</updated>
+  <updated>2026-12-02T08:50:07.572Z</updated>
   <generator>@vuepress/plugin-feed</generator>
   <link rel="self" href="https://binkyle.github.io/atom.xml"/>
   <link rel="alternate" href="https://binkyle.github.io/"/>
@@ -12,6 +12,55 @@
   <category term="车载通信与网络"/>
   <category term="编程与软件工程"/>
   <category term="阅读与思考"/>
+  <entry>
+    <title type="text">嵌入式跨复位状态机设计：保留内存、CRC 与有限重试机制</title>
+    <id>https://binkyle.github.io/blog/Autosar/FunctionalSafety/reset-persistent-state-machine.html</id>
+    <link href="https://binkyle.github.io/blog/Autosar/FunctionalSafety/reset-persistent-state-machine.html"/>
+    <updated>2026-12-02T00:00:00.000Z</updated>
+    <summary type="html"><![CDATA[<p>一个启动测试函数在发出请求后立即引起硬件复位。下一次启动时，程序必须知道刚才是否已经执行过测试、结果是否可信，以及是否还能重试。如果只用局部变量记录次数，每次复位都会重新从零开始。</p>
+<p>这类问题不只出现在 LBIST，也出现在 Bootloader 镜像回退、启动失败保护和 Watchdog 故障记录中。共同点是：业务过程跨越了 CPU 的执行生命周期，而决策所需的状态不能跟着消失。</p>
+<p>本文使用一个独立的教学模型说明设计方法。它借鉴 <a href="/blog/Autosar/FunctionalSafety/tc397-lbist.html" target="_blank">TC397 LBIST 的启动机制</a>，但不依赖任何供应商安全库或特定 ECU 配置。</p>
+]]></summary>
+    <content type="html"><![CDATA[<p>一个启动测试函数在发出请求后立即引起硬件复位。下一次启动时，程序必须知道刚才是否已经执行过测试、结果是否可信，以及是否还能重试。如果只用局部变量记录次数，每次复位都会重新从零开始。</p>
+<p>这类问题不只出现在 LBIST，也出现在 Bootloader 镜像回退、启动失败保护和 Watchdog 故障记录中。共同点是：业务过程跨越了 CPU 的执行生命周期，而决策所需的状态不能跟着消失。</p>
+<p>本文使用一个独立的教学模型说明设计方法。它借鉴 <a href="/blog/Autosar/FunctionalSafety/tc397-lbist.html" target="_blank">TC397 LBIST 的启动机制</a>，但不依赖任何供应商安全库或特定 ECU 配置。</p>
+<!-- more -->
+<h2>1. 状态机不能只存在于 RAM 变量中</h2>
+<p>普通状态机依靠内存里的当前状态完成转移。一旦复位重新进入启动入口，栈、寄存器以及许多运行时数据会重新初始化。即使全局变量仍位于同一物理地址，内容也未必有效。</p>
+<p>跨复位状态机需要把业务过程拆成多个可重新进入的阶段。</p>
+<figure><img src="/assets/functional-safety/reset-transaction.svg" alt="一次测试事务如何跨越复位" tabindex="0" loading="lazy"><figcaption>一次测试事务如何跨越复位</figcaption></figure>
+<p>触发前提交记录，复位后读取记录与硬件证据，再决定继续、重试还是失败。这种组织方式使每次启动都成为一次明确的状态恢复，而不是尝试恢复原函数的执行栈。</p>
+<h2>2. 保留内存必须同时满足硬件和软件条件</h2>
+<p>常见的误解是：把变量放入 noinit 或 NOT_CLEARED 段，就完成了跨复位保存。实际上，链接属性只能约束启动软件对这块区域的处理，不能改变芯片复位域、供电或硬件测试对内存的影响。</p>
+<p>| 条件 | 验证方法 |<br>
+|</p>
+]]></content>
+    <category term="嵌入式系统与 AUTOSAR"/>
+    <published>2026-12-02T00:00:00.000Z</published>
+  </entry>
+  <entry>
+    <title type="text">AURIX TC397 LBIST 深入解析：硬件自检与跨复位执行机制</title>
+    <id>https://binkyle.github.io/blog/Autosar/FunctionalSafety/tc397-lbist.html</id>
+    <link href="https://binkyle.github.io/blog/Autosar/FunctionalSafety/tc397-lbist.html"/>
+    <updated>2026-12-02T00:00:00.000Z</updated>
+    <summary type="html"><![CDATA[<p>在 AURIX TC397 的启动流程中，有一种复位并不意味着程序崩溃：逻辑内建自检（LBIST）结束后的复位。软件启动测试，硬件接管数字逻辑，随后系统重新启动，软件再检查测试结果。这与通常的函数调用有根本区别——调用者不会从原来的栈帧继续执行。</p>
+<p>理解这个过程，需要把三个问题分开：硬件怎样完成测试，复位后怎样识别测试结果，启动软件怎样决定下一步动作。</p>
+]]></summary>
+    <content type="html"><![CDATA[<p>在 AURIX TC397 的启动流程中，有一种复位并不意味着程序崩溃：逻辑内建自检（LBIST）结束后的复位。软件启动测试，硬件接管数字逻辑，随后系统重新启动，软件再检查测试结果。这与通常的函数调用有根本区别——调用者不会从原来的栈帧继续执行。</p>
+<p>理解这个过程，需要把三个问题分开：硬件怎样完成测试，复位后怎样识别测试结果，启动软件怎样决定下一步动作。</p>
+<!-- more -->
+<h2>1. LBIST 测试的是数字逻辑，而不是应用程序</h2>
+<p>BIST（Built-In Self-Test）借助芯片内部的测试电路检查硬件。LBIST 主要面向数字逻辑；MBIST 针对存储器；MONBIST 针对特定监控及告警路径。三者覆盖的故障模型和执行条件不同，不能仅凭一次 LBIST 通过就断言 MCU 的所有功能正常。</p>
+<p>典型的扫描式 LBIST 由三个部分组成：</p>
+<figure><img src="/assets/functional-safety/lbist-scan.svg" alt="扫描测试的数据路径" tabindex="0" loading="lazy"><figcaption>扫描测试的数据路径</figcaption></figure>
+<p>PRPG（Pseudo-Random Pattern Generator）产生测试激励，扫描链使内部触发器状态能够被加载和观察，MISR（Multiple-Input Signature Register）将多轮测试响应压缩成签名。组合逻辑在扫描链加载与捕获阶段受到测试激励；最终签名与对应测试配置的预期值进行比较。</p>
+<p>以一个由触发器构成的控制逻辑为例，若某条逻辑路径存在 stuck-at 故障，本应随激励变化的输出可能保持不变。测试响应发生改变，经过签名压缩后通常会得到不同结果。签名压缩存在混叠可能，诊断覆盖率也取决于实际测试设计；签名一致不是对全部硬件无故障的数学证明。</p>
+<p>| 环节 | 主要作用 |<br>
+|</p>
+]]></content>
+    <category term="嵌入式系统与 AUTOSAR"/>
+    <published>2026-12-02T00:00:00.000Z</published>
+  </entry>
   <entry>
     <title type="text">从硬件错误源到 AUTOSAR 通知：RH850 ECM EIC9 中断处理全链路</title>
     <id>https://binkyle.github.io/blog/Autosar/RH850/rh850-ecm-eic9.html</id>
