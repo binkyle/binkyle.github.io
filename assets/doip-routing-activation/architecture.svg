@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="920" viewBox="0 0 1160 920" role="img" aria-labelledby="title desc">
+  <title id="title">本案例的 DoIP 网关与下游客户端职责</title>
+  <desc id="desc">外部 Tester 通过上游 TCP 经 SoAd 和 TcpIp 到达 DoIP Server。路由激活后，DoIP 按当前策略检查目标地址，诊断数据经 PduR 到达本机 Dcm、CanTp 或自定义 DoIP Client。自定义客户端的 Upper 接口连接 PduR，Lower 接口连接 SoAd，并主动建立独立的下游 TCP 连接。本案例上游激活类型为 0x01，下游类型固定为 0x00，二者不自动传播。图中只展示请求方向，响应沿配置的对应通道返回。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#39777c"/></marker>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17363b}
+      .title{font-size:28px;font-weight:700}.subtitle{font-size:17px;fill:#556b6c}
+      .label{font-size:20px;font-weight:600}.body{font-size:16px}.small{font-size:15px;fill:#536c6d}
+      .box{fill:#fff;stroke:#93b6b4;stroke-width:1.5}.accent{fill:#e7f2ed;stroke:#39777c;stroke-width:1.5}
+      .line{fill:none;stroke:#39777c;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1160" height="920" rx="20" fill="#f7f7f0"/>
+  <text x="48" y="49" class="title">一次诊断请求在网关内的去向</text>
+  <text x="48" y="79" class="subtitle">案例架构示意 · 路由激活建立访问条件，后续诊断消息选择目标</text>
+
+  <rect x="355" y="108" width="450" height="66" rx="12" class="accent"/>
+  <text x="580" y="136" text-anchor="middle" class="label">外部 Tester / CANoe</text>
+  <text x="580" y="159" text-anchor="middle" class="body">Activation Type = 0x01</text>
+
+  <rect x="32" y="240" width="1096" height="474" rx="18" fill="#edf1ec" stroke="#c2d1c9" stroke-width="1.5"/>
+  <text x="55" y="270" class="label">诊断网关</text>
+  <path d="M580 174 V273" class="line"/>
+  <text x="606" y="199" class="body">上游 TCP，经 SoAd / TcpIp</text>
+  <text x="606" y="225" class="small">0x0005 激活请求；后续 0x8001 诊断消息</text>
+
+  <rect x="335" y="274" width="490" height="75" rx="12" class="accent"/>
+  <text x="580" y="304" text-anchor="middle" class="label">DoIP Server / Gateway</text>
+  <text x="580" y="331" text-anchor="middle" class="body">关联 Tester 与激活策略，检查诊断目标地址</text>
+  <path d="M580 349 V385" class="line"/>
+
+  <rect x="430" y="386" width="300" height="56" rx="10" class="box"/>
+  <text x="580" y="422" text-anchor="middle" class="label">PduR</text>
+  <path d="M500 442 V466 H210 V497" class="line"/>
+  <path d="M580 442 V497" class="line"/>
+  <path d="M660 442 V466 H940 V497" class="line"/>
+
+  <rect x="70" y="498" width="280" height="80" rx="12" class="box"/>
+  <text x="210" y="531" text-anchor="middle" class="label">本机 Dcm</text>
+  <text x="210" y="559" text-anchor="middle" class="body">处理本机 UDS 服务</text>
+
+  <rect x="440" y="498" width="280" height="80" rx="12" class="box"/>
+  <text x="580" y="531" text-anchor="middle" class="label">CanTp / CAN 栈</text>
+  <text x="580" y="559" text-anchor="middle" class="body">转发到 CAN 诊断目标</text>
+
+  <rect x="785" y="498" width="310" height="120" rx="12" class="accent"/>
+  <text x="940" y="527" text-anchor="middle" class="label">自定义 DoIP Client</text>
+  <text x="940" y="555" text-anchor="middle" class="body">Upper ↔ PduR：TP 接口</text>
+  <text x="940" y="581" text-anchor="middle" class="body">Lower ↔ SoAd：IF 接口</text>
+  <text x="940" y="605" text-anchor="middle" class="small">同一实现，共享连接状态</text>
+  <path d="M940 618 V648" class="line"/>
+  <rect x="810" y="649" width="260" height="46" rx="9" class="box"/>
+  <text x="940" y="679" text-anchor="middle" class="label">SoAd / TcpIp</text>
+
+  <text x="70" y="631" class="body">本机处理也是一种路由去向。</text>
+  <text x="70" y="660" class="small">功能寻址可以经 PduR 分发到多个目的地；</text>
+  <text x="70" y="684" class="small">一个 TargetAddressRef 不等于一台物理 ECU。</text>
+
+  <path d="M580 578 V786" class="line"/>
+  <text x="598" y="749" class="body">CAN</text>
+  <rect x="440" y="787" width="280" height="60" rx="11" class="box"/>
+  <text x="580" y="824" text-anchor="middle" class="label">CAN ECU</text>
+
+  <path d="M940 695 V786" class="line"/>
+  <text x="958" y="738" class="body">独立下游 TCP</text>
+  <text x="958" y="763" class="small">本案例 Type = 0x00</text>
+  <rect x="800" y="787" width="280" height="60" rx="11" class="box"/>
+  <text x="940" y="824" text-anchor="middle" class="label">下游 DoIP ECU</text>
+
+  <text x="48" y="885" class="small">图示为请求方向；响应按配置返回。上游激活类型不会自动成为下游激活类型，转换策略需由项目要求确定。</text>
+</svg>

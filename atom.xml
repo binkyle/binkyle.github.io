@@ -3,7 +3,7 @@
   <id>https://binkyle.github.io/</id>
   <title>孤星旅记</title>
   <subtitle>Bin 的工程探索与个人记录。沿着 AUTOSAR、车载网络与底层系统的脉络，在复杂系统中寻找秩序。</subtitle>
-  <updated>2026-12-02T08:50:07.572Z</updated>
+  <updated>2026-12-11T11:55:31.157Z</updated>
   <generator>@vuepress/plugin-feed</generator>
   <link rel="self" href="https://binkyle.github.io/atom.xml"/>
   <link rel="alternate" href="https://binkyle.github.io/"/>
@@ -12,6 +12,29 @@
   <category term="车载通信与网络"/>
   <category term="编程与软件工程"/>
   <category term="阅读与思考"/>
+  <entry>
+    <title type="text">DoIP 0x01 路由激活故障复盘：AUTOSAR 配置、源码与 CANoe 验证</title>
+    <id>https://binkyle.github.io/blog/Autosar/doip-routing-activation-0x01-debugging.html</id>
+    <link href="https://binkyle.github.io/blog/Autosar/doip-routing-activation-0x01-debugging.html"/>
+    <updated>2026-12-11T00:00:00.000Z</updated>
+    <summary type="html"><![CDATA[<p>这次故障的表面现象很直接：Tester 已经建立 TCP 连接，随后发送 DoIP 路由激活请求，<code>Activation Type = 0x01</code>，网关却返回了 <code>Response Code = 0x06</code>。换成 <code>0x00</code> 时，可以继续进行诊断。</p>
+<p>修复后的记录给出了明确进展：一条新建 TCP 连接上的 <code>0x01</code> 请求收到了 <code>0x10</code> 成功响应，随后对网关本地诊断地址发送的 UDS <code>10 01</code> 获得 <code>50 01</code> 正响应。<strong>原先“该 Tester 的 0x01 激活被拒绝”这一复现场景已经通过；下游转发、其他激活类型、并发连接及异常分支仍要分别回归。</strong></p>
+<p>从故障走到这个结论，中间需要澄清几个很容易混淆的问题：<code>0x0005</code> 与 <code>0x01</code> 分别是什么？为什么点击 <code>10 01</code> 并不能选择路由激活类型？DaVinci 里的 TargetAddress 引用是不是一个个 ECU？已有 DoIP 模块，为什么工程里还有 DoIP Client CDD？生成代码注释写着 <code>EndIdx &lt; Size</code>，实际等于 Size 是否意味着越界？</p>
+<p>本文把这条排查过程整理成可复用的方法。案例来自 AUTOSAR Classic 工程的配置、源码摘录、需求材料及前后两组抓包；项目名称、内部路径和网络信息已匿名化。报文保留解释所需的协议字段，逻辑地址采用案例示例值。机制代码均为重新编写的示意，不是供应商源码。公开规范用于核对概念和接口，工程观察与尚未验证的推断会单独说明。</p>
+]]></summary>
+    <content type="html"><![CDATA[<p>这次故障的表面现象很直接：Tester 已经建立 TCP 连接，随后发送 DoIP 路由激活请求，<code>Activation Type = 0x01</code>，网关却返回了 <code>Response Code = 0x06</code>。换成 <code>0x00</code> 时，可以继续进行诊断。</p>
+<p>修复后的记录给出了明确进展：一条新建 TCP 连接上的 <code>0x01</code> 请求收到了 <code>0x10</code> 成功响应，随后对网关本地诊断地址发送的 UDS <code>10 01</code> 获得 <code>50 01</code> 正响应。<strong>原先“该 Tester 的 0x01 激活被拒绝”这一复现场景已经通过；下游转发、其他激活类型、并发连接及异常分支仍要分别回归。</strong></p>
+<p>从故障走到这个结论，中间需要澄清几个很容易混淆的问题：<code>0x0005</code> 与 <code>0x01</code> 分别是什么？为什么点击 <code>10 01</code> 并不能选择路由激活类型？DaVinci 里的 TargetAddress 引用是不是一个个 ECU？已有 DoIP 模块，为什么工程里还有 DoIP Client CDD？生成代码注释写着 <code>EndIdx &lt; Size</code>，实际等于 Size 是否意味着越界？</p>
+<p>本文把这条排查过程整理成可复用的方法。案例来自 AUTOSAR Classic 工程的配置、源码摘录、需求材料及前后两组抓包；项目名称、内部路径和网络信息已匿名化。报文保留解释所需的协议字段，逻辑地址采用案例示例值。机制代码均为重新编写的示意，不是供应商源码。公开规范用于核对概念和接口，工程观察与尚未验证的推断会单独说明。</p>
+<!-- more -->
+<h2>1. 先把三个层次的“成功”分开</h2>
+<p>一次经 DoIP 发起的诊断，至少要区分 TCP、DoIP 和 UDS 三个层次。</p>
+<p>| 层次 | 本次关心的事情 | 能看到的证据 | 成功后仍未证明什么 |<br>
+|</p>
+]]></content>
+    <category term="嵌入式系统与 AUTOSAR"/>
+    <published>2026-12-11T00:00:00.000Z</published>
+  </entry>
   <entry>
     <title type="text">嵌入式跨复位状态机设计：保留内存、CRC 与有限重试机制</title>
     <id>https://binkyle.github.io/blog/Autosar/FunctionalSafety/reset-persistent-state-machine.html</id>
