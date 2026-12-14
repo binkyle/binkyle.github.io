@@ -6,7 +6,7 @@ The names do not imply endorsement by Google, Adobe, or the Noto project.
 Original copyright and license notices are retained below and in each font's name table.
 Complete unmodified upstream OFL texts accompany these files.
 
-Binkyle Serif
+Binkyle Serif (including the homepage subset binkyle-home.woff2)
 Derived from Noto Serif SC (Version 2.003-H1;hotconv 1.1.1;makeotfexe 2.6.0).
 (c) 2017-2024 Adobe (http://www.adobe.com/).
 Upstream OFL header: Copyright 2012 Google Inc. All Rights Reserved.
