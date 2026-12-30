@@ -6,8 +6,8 @@
     <link>https://binkyle.github.io/</link>
     <description>Bin 的工程探索与个人记录。沿着 AUTOSAR、车载网络与底层系统的脉络，在复杂系统中寻找秩序。</description>
     <language>zh-CN</language>
-    <pubDate>Wed, 30 Dec 2026 07:30:51 GMT</pubDate>
-    <lastBuildDate>Wed, 30 Dec 2026 07:30:51 GMT</lastBuildDate>
+    <pubDate>Wed, 30 Dec 2026 09:11:47 GMT</pubDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:11:47 GMT</lastBuildDate>
     <generator>@vuepress/plugin-feed</generator>
     <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
     <category>嵌入式系统与 AUTOSAR</category>
@@ -16,36 +16,68 @@
     <category>编程与软件工程</category>
     <category>阅读与思考</category>
     <item>
-      <title>DoIP 直连退出后，为什么 TCP 通了，诊断却没恢复？</title>
+      <title>OBD 直连通信的设计与实现（下）CANoe 仿真与自动化验证</title>
       <link>https://binkyle.github.io/blog/Autosar/doip-direct-vlan-timeout.html</link>
       <guid>https://binkyle.github.io/blog/Autosar/doip-direct-vlan-timeout.html</guid>
-      <source url="https://binkyle.github.io/rss.xml">DoIP 直连退出后，为什么 TCP 通了，诊断却没恢复？</source>
-      <description>从 33 条 CANoe 用例里的首次失败出发，复盘 OBD 直连中的目标隔离、TCP 关闭与 VLAN 切换。对齐两轮抓包，分析路由激活等待窗口与 DHCP 续租的时间关系。</description>
+      <source url="https://binkyle.github.io/rss.xml">OBD 直连通信的设计与实现（下）CANoe 仿真与自动化验证</source>
+      <description>用三个以太网通道搭建 OBD 直连台架，从 33 条 CANoe 用例追到具体以太网帧，验证双路诊断、目标隔离、保活、自动退出与普通网关恢复。</description>
       <category>嵌入式系统与 AUTOSAR</category>
       <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
-      <content:encoded><![CDATA[<p>CANoe 跑完 33 条用例，最后 12 条全红。第一条失败用了将近 29 秒，后面 11 条大多只跑了几毫秒。翻到第一个失败用例的末尾，最值得看的却是一条没有应用数据的 TCP ACK。</p>
-<p>诊断仪发出了 19 字节的 DoIP 路由激活请求。网关回的 ACK 确认号正好前进 19，接下来两秒，没有路由激活响应。等诊断仪主动关闭连接时，网关回了 RST。</p>
-<p>我最初怀疑交换机没有把诊断口切回普通 VLAN。可如果回程一直不通，刚才的三次握手和这条 ACK 又是怎么回来的？</p>
+      <content:encoded><![CDATA[<p>要验证网关确实跳过了直连目标 B，我会先让 B 通过网关收到一条请求。接着进入直连，用同一条功能请求再次访问网关。这次 A 和 N 应该收到，B 应该保持安静。最后直接访问 B，确认它一直在线。三个观察合在一起，“没有收到”才有意义。</p>
 <!-- more -->
-<p>把两轮记录放在一起后，我发现成功的那轮也有 DHCP 重新取址。两轮真正值得比较的，是重新取址发生在路由激活<strong>之前</strong>，还是落在它的<strong>等待窗口里</strong>。</p>
-<p>这篇文章从台架接线和隔离判据讲起，再回到这 19 字节。项目名、逻辑地址、例程编号和网段已隐去。文中的时间来自实测，均以相应事件为起点。单目标直连、切换期限和保活规则属于这套系统的设计约定，不能直接套到其他 DoIP 系统。</p>
-<h2>1. 直连后，网关还要继续做什么</h2>
-<p>台架上有一块真实网关 G，诊断仪和三个诊断端点由 CANoe 仿真。A、B 是两个可选的逻辑目标，N 只经网关访问。一次只能选一个目标，退出后允许换另一个。</p>
-<p>普通模式下，诊断仪与 G 建立 TCP 连接，G 再用自己的下游连接访问目标。直连 B 后，交换机在二层转发诊断仪与 B 的以太网帧。诊断仪还要单独连接 G，用于保活、退出和访问其他节点。</p>
-<figure><img src="/assets/doip-direct/paths.svg" alt="诊断仪直连 B，同时连接网关 G。G 继续向 A 和 N 转发，停止向 B 转发。" tabindex="0" loading="lazy"><figcaption>诊断仪直连 B，同时连接网关 G。G 继续向 A 和 N 转发，停止向 B 转发。</figcaption></figure>
-<p>最容易写错的一条测试是“进入直连后，B 不应收到功能寻址”。在这个设计里，诊断仪可以在直连通道上给 B 发功能请求。需要禁止的是 <strong>G 再把同一类请求转给 B</strong>。</p>
-<p>我用两组激励来区分这两种行为。</p>
-<ol>
-<li>在诊断仪到 B 的连接上发送功能寻址的 <code>3E 80</code>。B 要能收到，诊断仪不等 UDS 正响应。</li>
-<li>在诊断仪到 G 的连接上发送功能寻址的 <code>3E 00</code>。观察 G 到 A、N 的流量，再检查 G 到 B 的连接和诊断计数。A、N 应收到，B 不应从 G 收到。</li>
-</ol>
-<p>两条命令都是 UDS TesterPresent。<code>3E 80</code> 设置了抑制正响应位，<code>3E 00</code> 适合做有回包的探测，期望看到 <code>7E 00</code>。抓包时要同时看 TCP 对端和 DoIP 的源、目标逻辑地址。网关转发时可能沿用原诊断仪的逻辑源地址，单看这个字段分不出报文走了哪条路。</p>
-<h3>一条报文里藏了两个响应</h3>
-<p>下面是一次直连 B 期间的实测。以诊断仪经 G 发出功能请求为零点，每条链路只选一个物理观测点。</p>
-<p>| 相对时间 | 路径 | 观察结果 |<br>
+<p><strong>OBD 直连通信系列</strong>　<a href="/blog/Autosar/obd-direct-vlan-design.html" target="_blank">上篇 · 网络设计</a>　/　<a href="/blog/Autosar/obd-direct-autosar.html" target="_blank">中篇 · 软件实现</a>　/　下篇 · 台架验证</p>
+<p>沿用前两篇的代号，T 是诊断仪，G 是被测网关，A 和 B 是两个可选逻辑目标，N 是非直连节点。下文给出一轮完整记录的 33 个用例窗口，并选出进入、功能转发和超时恢复三段报文。节点和网络参数沿用教学示例，帧序号与相对时间由实际记录整理。</p>
+<p><span id="_2-先让台架有能力证明-没有转发"></span></p>
+<h2>1. 用三个以太网通道搭出台架</h2>
+<figure><img src="/assets/doip-direct/bench.svg" alt="CANoe 通过三个应用通道接入真实网关交换机，第一路为诊断仪与 DHCP，第二路仿真两个目标，第三路只放非直连节点" tabindex="0" loading="lazy"><figcaption>CANoe 通过三个应用通道接入真实网关交换机，第一路为诊断仪与 DHCP，第二路仿真两个目标，第三路只放非直连节点</figcaption></figure>
+<p>| 应用通道 | 仿真节点 | 连接至被测交换机 | 最先要验证的能力 |<br>
 |</p>
 ]]></content:encoded>
-      <enclosure url="https://binkyle.github.io/assets/doip-direct/paths.svg" type="image/svg+xml"/>
+      <enclosure url="https://binkyle.github.io/assets/doip-direct/bench.svg" type="image/svg+xml"/>
+    </item>
+    <item>
+      <title>OBD 直连通信的设计与实现（中）AUTOSAR 状态机与 TCP 连接管理</title>
+      <link>https://binkyle.github.io/blog/Autosar/obd-direct-autosar.html</link>
+      <guid>https://binkyle.github.io/blog/Autosar/obd-direct-autosar.html</guid>
+      <source url="https://binkyle.github.io/rss.xml">OBD 直连通信的设计与实现（中）AUTOSAR 状态机与 TCP 连接管理</source>
+      <description>从 UDS 例程受理到发送确认、SoAd 异步关闭、VLAN 切换和按需恢复，设计一个 OBD 直连状态机，说明功能寻址隔离、TIME-WAIT 和 TP 缓冲区的释放条件。</description>
+      <category>嵌入式系统与 AUTOSAR</category>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <content:encoded><![CDATA[<p>直连例程有个时序约束。诊断仪要沿旧连接收到进入响应，收到后又要主动关掉这条连接，网关才能把端口切到目标 VLAN。若在处理例程的函数里一直等到交换机切完才返回，诊断仪连第一步都迈不出去。</p>
+<!-- more -->
+<p><strong>OBD 直连通信系列</strong>　<a href="/blog/Autosar/obd-direct-vlan-design.html" target="_blank">上篇 · 网络设计</a>　/　中篇 · 软件实现　/　<a href="/blog/Autosar/doip-direct-vlan-timeout.html" target="_blank">下篇 · 台架验证</a></p>
+<p>沿用上篇的例子，诊断仪 T 选择直连 B，网关 G 继续为 A 和 N 提供诊断转发。本文按一次完整会话介绍 AUTOSAR Classic 上的实现。状态名用于解释设计，代码均为重写的教学伪代码。周期、回调组合、内部关闭判据和超时策略属于本案例。</p>
+<h2>1. 先分配连接和缓冲区的所有权</h2>
+<p>G 同时扮演两个角色。上游是面对 T 的 DoIP 服务端，下游是连接 A、B、N 的诊断客户端。在普通模式下处理一个发往 B 的请求，服务端接收、路由层分发、客户端发送都发生在 G 内部。切换后，B 的诊断数据绕过 G 的 MCU，其余链路仍在运行。</p>
+<figure><img src="/assets/doip-direct/layers.svg" alt="网关软件从上游 DoIP 和 PduR 分出本地 DCM、下游客户端和总线路由，控制状态机驱动交换机，硬件另行转发直连数据" tabindex="0" loading="lazy"><figcaption>网关软件从上游 DoIP 和 PduR 分出本地 DCM、下游客户端和总线路由，控制状态机驱动交换机，硬件另行转发直连数据</figcaption></figure>
+<p>| 责任 | 本案例的实现位置 | 向其他模块提供什么 |<br>
+|</p>
+]]></content:encoded>
+      <enclosure url="https://binkyle.github.io/assets/doip-direct/layers.svg" type="image/svg+xml"/>
+    </item>
+    <item>
+      <title>OBD 直连通信的设计与实现（上）系统架构与动态 VLAN</title>
+      <link>https://binkyle.github.io/blog/Autosar/obd-direct-vlan-design.html</link>
+      <guid>https://binkyle.github.io/blog/Autosar/obd-direct-vlan-design.html</guid>
+      <source url="https://binkyle.github.io/rss.xml">OBD 直连通信的设计与实现（上）系统架构与动态 VLAN</source>
+      <description>从一条诊断请求的去程和回程出发，设计普通网关与 OBD 直连两种路径，拆分 DoIP 逻辑地址、TCP 端点和以太网端口，给出 VLAN、PVID、FDB 与 ARP 的配置示例。</description>
+      <category>嵌入式系统与 AUTOSAR</category>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <content:encoded><![CDATA[<p>给诊断仪接一根网线。它要和车里的 B 单独建立 DoIP 连接，还要通过网关读出 N 的诊断数据。两项操作共用一个 OBD 口，B 的数据可以直接经过交换机，N 的请求仍要交给网关软件。设计直连功能，可以先在纸上把这两条路径画出来。</p>
+<!-- more -->
+<p><strong>OBD 直连通信系列</strong>　上篇 · 网络设计　/　<a href="/blog/Autosar/obd-direct-autosar.html" target="_blank">中篇 · 软件实现</a>　/　<a href="/blog/Autosar/doip-direct-vlan-timeout.html" target="_blank">下篇 · 台架验证</a></p>
+<p>本文用一套可复算的示例讲解这套直连功能的设计思路。节点名、地址、VLAN 和端口均已替换，两个例程用 <code>RID_IN</code> 和 <code>RID_OUT</code> 表示。一个 OBD 口同时允许一个直连目标、切换时限及保活策略都来自案例需求。其他车型可以采用不同的策略。</p>
+<h2>1. 让同一个诊断口承载两条路径</h2>
+<p>先约定五个角色。T 是外部诊断仪，G 是带交换机的边缘网关，A、B 是可选的直连目标，N 是始终需要网关转发的另一个以太网节点。这里把交换机和网关 MCU 画开，即使两者焊在同一块板上，也可以明确指出一帧数据在哪儿被处理。</p>
+<figure><img src="/assets/doip-direct/architecture.svg" alt="普通模式下两段 TCP 都在网关终止，直连后诊断仪分别建立到 B 和 G 的连接，网关继续服务其他节点" tabindex="0" loading="lazy"><figcaption>普通模式下两段 TCP 都在网关终止，直连后诊断仪分别建立到 B 和 G 的连接，网关继续服务其他节点</figcaption></figure>
+<p>普通模式下，T 连接 G，发送一条目标逻辑地址为 B 的诊断消息。G 从上游 TCP 字节流中取出 DoIP 消息，根据逻辑地址选择下游通道，再通过自己与 B 的连接发送。上游和下游各有一套 TCP 序号、接收窗口、路由激活状态和缓冲区。即使业务载荷完全相同，线上也能看出两条连接。</p>
+<p>直连后，T 在目标网段上直接连接 B，在这条连接上完成路由激活（Routing Activation，后文简称 RA），随后发送诊断请求。承载请求的以太网帧从 OBD 端口进入交换机，通过目标端口送往 B。B 的 TCP 对端变成了 T。这条单播路径不需要 G 的 MCU 代为接收再发送。</p>
+<p>与此同时，T 在同一网段另开一条到 G 的连接。T 在这条连接上做 RA、发给网关的保活、访问 N，最后还要通过它发出退出命令。<strong>切换后仍要给 G 留一条双向可达的路径。</strong> 如果只把诊断口和目标端口放进一个 VLAN，第一次直访 B 可能成功，退出命令却没有地方送达。</p>
+<p>将 B 选为目标后，可以把验收条件写成四行。表里的“连接到”指 TCP 对端，“请求谁”指 DoIP 诊断消息里的目标地址。</p>
+<p>| T 连接到 | 请求谁 | 应看到的行为 |<br>
+|</p>
+]]></content:encoded>
+      <enclosure url="https://binkyle.github.io/assets/doip-direct/architecture.svg" type="image/svg+xml"/>
     </item>
     <item>
       <title>DoIP 0x01 路由激活故障复盘：AUTOSAR 配置、源码与 CANoe 验证</title>

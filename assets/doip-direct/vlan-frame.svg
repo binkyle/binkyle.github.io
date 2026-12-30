@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 580" width="820" height="580" role="img" aria-labelledby="title description" lang="zh-CN"><title id="title">无标签诊断口与带标签目标端口</title><desc id="description">上半图是 TCP SYN 的去程，下半图是 SYN-ACK 的回程。两个方向分别核对入口分类、转发表和出口格式。</desc>
+<defs><style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<marker id="a153346" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#153346"/></marker>
+<marker id="a006c62" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#006c62"/></marker>
+<marker id="a235790" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#235790"/></marker>
+<marker id="a924214" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#924214"/></marker>
+<marker id="a465f71" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#465f71"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="580" rx="18" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<rect x="30" y="26" width="64" height="33" rx="7" stroke="none" stroke-width="1.4" fill="#153346"/>
+<text x="62" y="49" font-size="17" font-weight="700" text-anchor="middle" fill="white">图 02</text>
+<text x="112" y="51" font-size="24" font-weight="700" text-anchor="start" fill="#153346">无标签诊断口与带标签目标端口</text>
+<rect x="26" y="78" width="768" height="201" rx="10" stroke="#c8d7dd" stroke-width="1.4" fill="white"/>
+<text x="48" y="113" font-size="22" font-weight="700" text-anchor="start" fill="#006c62">去程</text>
+<text x="126" y="113" font-size="19" font-weight="500" text-anchor="start" fill="#006c62">SYN   ·   T → B</text>
+<rect x="50" y="135" width="179" height="81" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="139.5" y="170.5" font-size="20" font-weight="700" text-anchor="middle" fill="#006c62">D 收到请求</text>
+<text x="139.5" y="196.5" font-size="17" font-weight="500" text-anchor="middle" fill="#006c62">无标签</text>
+<rect x="287" y="135" width="244" height="81" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="409.0" y="170.5" font-size="20" font-weight="700" text-anchor="middle" fill="#006c62">PVID 归入 220</text>
+<text x="409.0" y="196.5" font-size="17" font-weight="500" text-anchor="middle" fill="#006c62">查目的 MAC_B</text>
+<rect x="590" y="135" width="179" height="81" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="679.5" y="170.5" font-size="20" font-weight="700" text-anchor="middle" fill="#006c62">H 发给 B</text>
+<text x="679.5" y="196.5" font-size="17" font-weight="500" text-anchor="middle" fill="#006c62">带 220 标签</text>
+<path d="M229 175 L285 175" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a006c62)"/>
+<path d="M531 175 L588 175" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a006c62)"/>
+<text x="49" y="253" font-size="17" font-weight="500" text-anchor="start" fill="#465f71">T 的源 MAC 可在 D 被学习，回包据此找到诊断口。</text>
+<rect x="26" y="296" width="768" height="201" rx="10" stroke="#c8d7dd" stroke-width="1.4" fill="white"/>
+<text x="48" y="331" font-size="22" font-weight="700" text-anchor="start" fill="#235790">回程</text>
+<text x="126" y="331" font-size="19" font-weight="500" text-anchor="start" fill="#235790">SYN-ACK   ·   B → T</text>
+<rect x="50" y="353" width="179" height="81" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="139.5" y="388.5" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">H 收到响应</text>
+<text x="139.5" y="414.5" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">带 220 标签</text>
+<rect x="287" y="353" width="244" height="81" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="409.0" y="388.5" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">识别 VID 220</text>
+<text x="409.0" y="414.5" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">查目的 MAC_T</text>
+<rect x="590" y="353" width="179" height="81" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="679.5" y="388.5" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">D 发给 T</text>
+<text x="679.5" y="414.5" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">无标签</text>
+<path d="M229 393 L285 393" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<path d="M531 393 L588 393" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<text x="49" y="471" font-size="17" font-weight="500" text-anchor="start" fill="#465f71">目标和网关共用 220，访问 G 时改查 MAC_G，出口为 M。</text>
+<rect x="27" y="518" width="766" height="43" rx="7" stroke="none" stroke-width="1.4" fill="#e5eef2"/>
+<text x="410" y="546" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">检查顺序　入口分类   →   学习域与目的 MAC   →   出口成员与标签</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 890" width="820" height="890" role="img" aria-labelledby="title description" lang="zh-CN"><title id="title">进入直连的两条关闭路径</title><desc id="description">普通模式下 T 与 G 连接，G 与 B 已建立会话。进入响应后双方分别处理旧连接，切换完成后建立两条新会话。</desc>
+<defs><style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<marker id="a153346" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#153346"/></marker>
+<marker id="a006c62" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#006c62"/></marker>
+<marker id="a235790" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#235790"/></marker>
+<marker id="a924214" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#924214"/></marker>
+<marker id="a465f71" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#465f71"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="890" rx="18" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<rect x="30" y="26" width="64" height="33" rx="7" stroke="none" stroke-width="1.4" fill="#153346"/>
+<text x="62" y="49" font-size="17" font-weight="700" text-anchor="middle" fill="white">图 06</text>
+<text x="112" y="51" font-size="24" font-weight="700" text-anchor="start" fill="#153346">进入直连的两条关闭路径</text>
+<rect x="22" y="83" width="140" height="51" rx="10" stroke="#153346" stroke-width="1.4" fill="#e5eef2"/>
+<text x="92.0" y="115.5" font-size="19" font-weight="700" text-anchor="middle" fill="#153346">T · 诊断仪</text>
+<path d="M92 134 L92 803" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="234" y="83" width="140" height="51" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="304.0" y="115.5" font-size="19" font-weight="700" text-anchor="middle" fill="#235790">G · 网关</text>
+<path d="M304 134 L304 803" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="446" y="83" width="140" height="51" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="516.0" y="115.5" font-size="19" font-weight="700" text-anchor="middle" fill="#006c62">B · 目标</text>
+<path d="M516 134 L516 803" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="658" y="83" width="140" height="51" rx="10" stroke="#153346" stroke-width="1.4" fill="#e5eef2"/>
+<text x="728.0" y="115.5" font-size="19" font-weight="700" text-anchor="middle" fill="#153346">交换机</text>
+<path d="M728 134 L728 803" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M92 179 L304 179" fill="none" stroke="#153346" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a153346)"/>
+<rect x="118.10799999999999" y="148" width="159.78400000000002" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="198.0" y="168" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">进入例程，选择 B</text>
+<path d="M304 242 L92 242" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="155.6" y="211" width="84.8" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="198.0" y="231" font-size="18" font-weight="600" text-anchor="middle" fill="#235790">受理响应</text>
+<rect x="39" y="277" width="742" height="42" rx="7" stroke="none" stroke-width="1.4" fill="#dae7eb"/>
+<text x="410" y="305" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">G 获得发送确认，隔离到 B 的下游通道</text>
+<path d="M304 368 L516 368" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="339.20799999999997" y="337" width="141.584" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="410.0" y="357" font-size="18" font-weight="600" text-anchor="middle" fill="#235790">G 发起正常关闭</text>
+<path d="M92 431 L304 431" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="127.208" y="400" width="141.584" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="198.0" y="420" font-size="18" font-weight="600" text-anchor="middle" fill="#235790">T 发起正常关闭</text>
+<rect x="39" y="466" width="742" height="42" rx="7" stroke="none" stroke-width="1.4" fill="#dae7eb"/>
+<text x="410" y="494" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">两条关闭路径可以并行，G 分别检查控制连接和目标切换条件</text>
+<path d="M304 557 L728 557" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a006c62)"/>
+<rect x="437.2" y="526" width="157.6" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="516.0" y="546" font-size="18" font-weight="600" text-anchor="middle" fill="#006c62">应用目标网络配置</text>
+<path d="M728 620 L304 620" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a006c62)"/>
+<rect x="437.2" y="589" width="157.6" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="516.0" y="609" font-size="18" font-weight="600" text-anchor="middle" fill="#006c62">返回本次切换结果</text>
+<path d="M92 683 L304 683" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="122.112" y="652" width="151.776" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="198.0" y="672" font-size="18" font-weight="600" text-anchor="middle" fill="#235790">新网段建连与 RA</text>
+<path d="M92 746 L516 746" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a006c62)"/>
+<rect x="181.51999999999998" y="715" width="244.96" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="304.0" y="735" font-size="18" font-weight="600" text-anchor="middle" fill="#006c62">独立建连与 RA，直接访问 B</text>
+<rect x="27" y="821" width="766" height="43" rx="7" stroke="none" stroke-width="1.4" fill="#e5eef2"/>
+<text x="410" y="849" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">箭头表示事务发起方向，省略 TCP 握手细节。G 和其他节点继续通信。</text>
+</svg>

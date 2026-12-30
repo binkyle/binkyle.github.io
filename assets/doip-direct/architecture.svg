@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 626" width="820" height="626" role="img" aria-labelledby="title description" lang="zh-CN"><title id="title">同一根网线上的两种诊断路径</title><desc id="description">上方经网关建立两段 TCP，下方 T 在目标网段独立连接 B 和 G。实线画出请求方向。</desc>
+<defs><style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<marker id="a153346" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#153346"/></marker>
+<marker id="a006c62" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#006c62"/></marker>
+<marker id="a235790" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#235790"/></marker>
+<marker id="a924214" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#924214"/></marker>
+<marker id="a465f71" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#465f71"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="626" rx="18" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<rect x="30" y="26" width="64" height="33" rx="7" stroke="none" stroke-width="1.4" fill="#153346"/>
+<text x="62" y="49" font-size="17" font-weight="700" text-anchor="middle" fill="white">图 01</text>
+<text x="112" y="51" font-size="24" font-weight="700" text-anchor="start" fill="#153346">同一根网线上的两种诊断路径</text>
+<rect x="26" y="78" width="768" height="220" rx="10" stroke="#c8d7dd" stroke-width="1.4" fill="white"/>
+<text x="45" y="111" font-size="21" font-weight="700" text-anchor="start" fill="#235790">普通模式</text>
+<text x="199" y="111" font-size="17" font-weight="500" text-anchor="start" fill="#465f71">两段独立 TCP，由 G 解析并转发</text>
+<rect x="48" y="151" width="120" height="74" rx="10" stroke="#153346" stroke-width="1.4" fill="#e5eef2"/>
+<text x="108.0" y="183.0" font-size="20" font-weight="700" text-anchor="middle" fill="#153346">T</text>
+<text x="108.0" y="209.0" font-size="17" font-weight="500" text-anchor="middle" fill="#153346">诊断仪</text>
+<rect x="224" y="151" width="125" height="74" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="286.5" y="183.0" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">Switch</text>
+<text x="286.5" y="209.0" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">二层转发</text>
+<path d="M168 188 L223 188" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="645" y="132" width="123" height="62" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="706.5" y="158.0" font-size="20" font-weight="700" text-anchor="middle" fill="#006c62">B</text>
+<text x="706.5" y="184.0" font-size="17" font-weight="500" text-anchor="middle" fill="#006c62">选中目标</text>
+<rect x="645" y="215" width="123" height="62" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="706.5" y="241.0" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">A、N</text>
+<text x="706.5" y="267.0" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">其他节点</text>
+<rect x="428" y="151" width="140" height="74" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="498.0" y="183.0" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">G</text>
+<text x="498.0" y="209.0" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">网关 MCU</text>
+<path d="M349 188 L427 188" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<path d="M568 173 H610 V163 H644" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<path d="M568 204 H610 V246 H644" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<text x="53" y="269" font-size="17" font-weight="500" text-anchor="start" fill="#235790">请求 B 时，T 的 TCP 对端为 G。</text>
+<rect x="26" y="315" width="768" height="220" rx="10" stroke="#c8d7dd" stroke-width="1.4" fill="white"/>
+<text x="45" y="348" font-size="21" font-weight="700" text-anchor="start" fill="#006c62">直连 B</text>
+<text x="199" y="348" font-size="17" font-weight="500" text-anchor="start" fill="#465f71">T 与 B 独立建连，T 与 G 保持另一条控制路径</text>
+<rect x="48" y="388" width="120" height="74" rx="10" stroke="#153346" stroke-width="1.4" fill="#e5eef2"/>
+<text x="108.0" y="420.0" font-size="20" font-weight="700" text-anchor="middle" fill="#153346">T</text>
+<text x="108.0" y="446.0" font-size="17" font-weight="500" text-anchor="middle" fill="#153346">诊断仪</text>
+<rect x="224" y="388" width="125" height="74" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="286.5" y="420.0" font-size="20" font-weight="700" text-anchor="middle" fill="#006c62">Switch</text>
+<text x="286.5" y="446.0" font-size="17" font-weight="500" text-anchor="middle" fill="#006c62">二层转发</text>
+<path d="M168 425 L223 425" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a006c62)"/>
+<rect x="645" y="369" width="123" height="62" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="706.5" y="395.0" font-size="20" font-weight="700" text-anchor="middle" fill="#006c62">B</text>
+<text x="706.5" y="421.0" font-size="17" font-weight="500" text-anchor="middle" fill="#006c62">选中目标</text>
+<rect x="645" y="452" width="123" height="62" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="706.5" y="478.0" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">A、N</text>
+<text x="706.5" y="504.0" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">其他节点</text>
+<rect x="428" y="445" width="140" height="70" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="498.0" y="475.0" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">G</text>
+<text x="498.0" y="501.0" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">控制与转发</text>
+<path d="M349 408 H388 V399 H644" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a006c62)"/>
+<text x="508" y="389" font-size="17" font-weight="600" text-anchor="middle" fill="#006c62">T 到 B 的 TCP</text>
+<path d="M349 439 H387 V480 H427" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<path d="M568 480 L644 480" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<text x="53" y="506" font-size="17" font-weight="500" text-anchor="start" fill="#235790">T 同时访问 G，以便继续服务 A、N。</text>
+<rect x="27" y="557" width="766" height="43" rx="7" stroke="none" stroke-width="1.4" fill="#e5eef2"/>
+<text x="410" y="585" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">箭头表示请求方向。G 到各下游节点的物理链路也经过同一交换机。</text>
+</svg>

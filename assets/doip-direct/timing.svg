@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 585" width="820" height="585" role="img" aria-labelledby="title description" lang="zh-CN"><title id="title">用保活目的端区分两种行为</title><desc id="description">第一行两路每两秒续保。第二行停止给 G 续保，B 保持通信。第三行标出 19 秒探测及 22.5 秒恢复探测。</desc>
+<defs><style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<marker id="a153346" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#153346"/></marker>
+<marker id="a006c62" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#006c62"/></marker>
+<marker id="a235790" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#235790"/></marker>
+<marker id="a924214" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#924214"/></marker>
+<marker id="a465f71" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#465f71"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="585" rx="18" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<rect x="30" y="26" width="64" height="33" rx="7" stroke="none" stroke-width="1.4" fill="#153346"/>
+<text x="62" y="49" font-size="17" font-weight="700" text-anchor="middle" fill="white">图 09</text>
+<text x="112" y="51" font-size="24" font-weight="700" text-anchor="start" fill="#153346">用保活目的端区分两种行为</text>
+<text x="180.0" y="114" font-size="18" font-weight="600" text-anchor="middle" fill="#465f71">0</text>
+<path d="M180.0 125 L180.0 471" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="275.2" y="114" font-size="18" font-weight="600" text-anchor="middle" fill="#465f71">4</text>
+<path d="M275.2 125 L275.2 471" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="370.4" y="114" font-size="18" font-weight="600" text-anchor="middle" fill="#465f71">8</text>
+<path d="M370.4 125 L370.4 471" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="465.6" y="114" font-size="18" font-weight="600" text-anchor="middle" fill="#465f71">12</text>
+<path d="M465.6 125 L465.6 471" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="560.8" y="114" font-size="18" font-weight="600" text-anchor="middle" fill="#465f71">16</text>
+<path d="M560.8 125 L560.8 471" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="656.0" y="114" font-size="18" font-weight="600" text-anchor="middle" fill="#465f71">20</text>
+<path d="M656.0 125 L656.0 471" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="751.2" y="114" font-size="18" font-weight="600" text-anchor="middle" fill="#465f71">24</text>
+<path d="M751.2 125 L751.2 471" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="36" y="114" font-size="17" font-weight="500" text-anchor="start" fill="#153346">时间 / 秒</text>
+<text x="35" y="167" font-size="20" font-weight="500" text-anchor="start" fill="#006c62">双路续期</text>
+<text x="35" y="194" font-size="16" font-weight="500" text-anchor="start" fill="#465f71">G 与 B</text>
+<path d="M180 171 H751" fill="none" stroke="#acbec7" stroke-width="1.7" stroke-linejoin="round"/>
+<circle cx="180.0" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<circle cx="227.6" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<circle cx="275.2" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<circle cx="322.8" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<circle cx="370.4" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<circle cx="418.0" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<circle cx="465.6" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<circle cx="513.2" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<circle cx="560.8" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<circle cx="608.4000000000001" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<circle cx="656.0" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<circle cx="703.6" cy="171" r="7" fill="#006c62" stroke="white" stroke-width="1.5"/>
+<text x="35" y="286" font-size="20" font-weight="500" text-anchor="start" fill="#235790">仅 B 续期</text>
+<text x="35" y="313" font-size="16" font-weight="500" text-anchor="start" fill="#465f71">B 收到保活</text>
+<path d="M180 290 H751" fill="none" stroke="#acbec7" stroke-width="1.7" stroke-linejoin="round"/>
+<circle cx="180.0" cy="290" r="7" fill="#235790" stroke="white" stroke-width="1.5"/>
+<circle cx="227.6" cy="290" r="7" fill="#235790" stroke="white" stroke-width="1.5"/>
+<circle cx="275.2" cy="290" r="7" fill="#235790" stroke="white" stroke-width="1.5"/>
+<circle cx="322.8" cy="290" r="7" fill="#235790" stroke="white" stroke-width="1.5"/>
+<circle cx="370.4" cy="290" r="7" fill="#235790" stroke="white" stroke-width="1.5"/>
+<circle cx="418.0" cy="290" r="7" fill="#235790" stroke="white" stroke-width="1.5"/>
+<circle cx="465.6" cy="290" r="7" fill="#235790" stroke="white" stroke-width="1.5"/>
+<circle cx="513.2" cy="290" r="7" fill="#235790" stroke="white" stroke-width="1.5"/>
+<circle cx="560.8" cy="290" r="7" fill="#235790" stroke="white" stroke-width="1.5"/>
+<circle cx="608.4000000000001" cy="290" r="7" fill="#235790" stroke="white" stroke-width="1.5"/>
+<text x="35" y="397" font-size="20" font-weight="500" text-anchor="start" fill="#924214">停止续期</text>
+<text x="35" y="424" font-size="16" font-weight="500" text-anchor="start" fill="#465f71">G 仅在 0 秒收到</text>
+<path d="M180 401 H751" fill="none" stroke="#acbec7" stroke-width="1.7" stroke-linejoin="round"/>
+<circle cx="180.0" cy="401" r="7" fill="#924214" stroke="white" stroke-width="1.5"/>
+<path d="M656.0 127 V473" fill="none" stroke="#924214" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="410" y="215" font-size="18" font-weight="600" text-anchor="middle" fill="#006c62">DC06 / DC20 · 共 12 轮，约 24 秒后仍可直连</text>
+<text x="375" y="331" font-size="17" font-weight="600" text-anchor="middle" fill="#235790">DC07 / DC21 · 首轮后只续 B，共追加 9 次</text>
+<rect x="625.2" y="394" width="14" height="14" rx="1" stroke="none" stroke-width="1.4" fill="#153346"/>
+<rect x="708.5" y="394" width="14" height="14" rx="1" stroke="none" stroke-width="1.4" fill="#006c62"/>
+<text x="620.2" y="388" font-size="17" font-weight="600" text-anchor="end" fill="#153346">19 秒，探测 G 与 B</text>
+<path d="M715.5 409 V443 H665" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round"/>
+<text x="635" y="450" font-size="17" font-weight="600" text-anchor="end" fill="#006c62">22.5 秒，探测普通网段</text>
+<text x="407" y="493" font-size="18" font-weight="600" text-anchor="middle" fill="#924214">虚线为 G 的 20 秒设计门限，实际切换时刻需要单独测量。</text>
+<rect x="27" y="522" width="766" height="43" rx="7" stroke="none" stroke-width="1.4" fill="#e5eef2"/>
+<text x="410" y="550" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">圆点代表 3E 80 保活，方块代表有响应的诊断或恢复探测。</text>
+</svg>

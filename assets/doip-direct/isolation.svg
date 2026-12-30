@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 558" width="820" height="558" role="img" aria-labelledby="title description" lang="zh-CN"><title id="title">选择 B 后，功能请求仍有其他接收者</title><desc id="description">在与 G 的功能寻址中跳过选中通道 B。A 和 N 及目标总线仍按路由表转发。T 可直接访问 B。</desc>
+<defs><style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<marker id="a153346" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#153346"/></marker>
+<marker id="a006c62" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#006c62"/></marker>
+<marker id="a235790" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#235790"/></marker>
+<marker id="a924214" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#924214"/></marker>
+<marker id="a465f71" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#465f71"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="558" rx="18" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<rect x="30" y="26" width="64" height="33" rx="7" stroke="none" stroke-width="1.4" fill="#153346"/>
+<text x="62" y="49" font-size="17" font-weight="700" text-anchor="middle" fill="white">图 03</text>
+<text x="112" y="51" font-size="24" font-weight="700" text-anchor="start" fill="#153346">选择 B 后，功能请求仍有其他接收者</text>
+<rect x="34" y="180" width="128" height="86" rx="10" stroke="#153346" stroke-width="1.4" fill="#e5eef2"/>
+<text x="98.0" y="218.0" font-size="20" font-weight="700" text-anchor="middle" fill="#153346">T</text>
+<text x="98.0" y="244.0" font-size="17" font-weight="500" text-anchor="middle" fill="#153346">诊断仪</text>
+<rect x="260" y="178" width="190" height="90" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="355.0" y="218.0" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">G</text>
+<text x="355.0" y="244.0" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">功能路由表</text>
+<path d="M162 223 L259 223" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<text x="211" y="209" font-size="17" font-weight="600" text-anchor="middle" fill="#235790">功能 F</text>
+<rect x="578" y="90" width="211" height="77" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="683.5" y="123.5" font-size="20" font-weight="700" text-anchor="middle" fill="#006c62">B · 直连</text>
+<text x="683.5" y="149.5" font-size="17" font-weight="500" text-anchor="middle" fill="#006c62">仅 T 直访</text>
+<rect x="578" y="195" width="211" height="77" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="683.5" y="228.5" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">A · 保留</text>
+<text x="683.5" y="254.5" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">与 B 共用 H</text>
+<rect x="578" y="300" width="211" height="77" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="683.5" y="333.5" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">N · 保留</text>
+<text x="683.5" y="359.5" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">独立端口 X</text>
+<rect x="578" y="405" width="211" height="77" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="683.5" y="438.5" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">CAN / CAN FD</text>
+<text x="683.5" y="464.5" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">按组路由</text>
+<path d="M98 180 V111 H577" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a006c62)"/>
+<text x="306" y="99" font-size="17" font-weight="600" text-anchor="middle" fill="#006c62">T 直接访问逻辑地址 B</text>
+<path d="M450 201 H503 V151 H554" fill="none" stroke="#924214" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M555 140 V162" fill="none" stroke="#924214" stroke-width="4" stroke-linejoin="round"/>
+<text x="481" y="142" font-size="17" font-weight="600" text-anchor="middle" fill="#924214">跳过</text>
+<path d="M450 234 L577 234" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<path d="M450 252 H508 V443 H577" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<path d="M508 338 H577" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="33" y="307" width="410" height="161" rx="10" stroke="#c8d7dd" stroke-width="1.4" fill="white"/>
+<text x="52" y="344" font-size="20" font-weight="500" text-anchor="start" fill="#153346">一次功能接收的参与集合</text>
+<text x="52" y="380" font-size="17" font-weight="500" text-anchor="start" fill="#465f71">A、N 和匹配的总线继续接收。</text>
+<text x="52" y="412" font-size="17" font-weight="500" text-anchor="start" fill="#465f71">B 在开始时就被跳过，后续分段</text>
+<text x="52" y="443" font-size="17" font-weight="500" text-anchor="start" fill="#465f71">拷贝与结束通知沿用同一次选择。</text>
+<rect x="27" y="496" width="766" height="43" rx="7" stroke="none" stroke-width="1.4" fill="#e5eef2"/>
+<text x="410" y="524" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">这里验证 G 的路由行为，二层访问权限需按交换机策略另行检查。</text>
+</svg>

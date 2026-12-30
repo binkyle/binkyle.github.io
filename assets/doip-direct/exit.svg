@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1016" width="820" height="1016" role="img" aria-labelledby="title description" lang="zh-CN"><title id="title">退出直连与按需恢复</title><desc id="description">匹配目标后 T 退出，T 结束与 B 和 G 的会话，G 恢复普通网络，新诊断请求触发下游连接恢复。</desc>
+<defs><style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<marker id="a153346" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#153346"/></marker>
+<marker id="a006c62" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#006c62"/></marker>
+<marker id="a235790" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#235790"/></marker>
+<marker id="a924214" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#924214"/></marker>
+<marker id="a465f71" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#465f71"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="1016" rx="18" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<rect x="30" y="26" width="64" height="33" rx="7" stroke="none" stroke-width="1.4" fill="#153346"/>
+<text x="62" y="49" font-size="17" font-weight="700" text-anchor="middle" fill="white">图 07</text>
+<text x="112" y="51" font-size="24" font-weight="700" text-anchor="start" fill="#153346">退出直连与按需恢复</text>
+<rect x="22" y="83" width="140" height="51" rx="10" stroke="#153346" stroke-width="1.4" fill="#e5eef2"/>
+<text x="92.0" y="115.5" font-size="19" font-weight="700" text-anchor="middle" fill="#153346">T · 诊断仪</text>
+<path d="M92 134 L92 929" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="234" y="83" width="140" height="51" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="304.0" y="115.5" font-size="19" font-weight="700" text-anchor="middle" fill="#235790">G · 网关</text>
+<path d="M304 134 L304 929" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="446" y="83" width="140" height="51" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="516.0" y="115.5" font-size="19" font-weight="700" text-anchor="middle" fill="#006c62">B · 目标</text>
+<path d="M516 134 L516 929" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="658" y="83" width="140" height="51" rx="10" stroke="#153346" stroke-width="1.4" fill="#e5eef2"/>
+<text x="728.0" y="115.5" font-size="19" font-weight="700" text-anchor="middle" fill="#153346">交换机</text>
+<path d="M728 134 L728 929" fill="none" stroke="#bdcdd3" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M92 179 L304 179" fill="none" stroke="#153346" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a153346)"/>
+<rect x="118.10799999999999" y="148" width="159.78400000000002" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="198.0" y="168" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">退出例程，指定 B</text>
+<path d="M304 242 L92 242" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="155.6" y="211" width="84.8" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="198.0" y="231" font-size="18" font-weight="600" text-anchor="middle" fill="#235790">受理响应</text>
+<path d="M92 305 L516 305" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a006c62)"/>
+<rect x="217.92000000000002" y="274" width="172.16" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="304.0" y="294" font-size="18" font-weight="600" text-anchor="middle" fill="#006c62">T 收尾到 B 的直连</text>
+<path d="M92 368 L304 368" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="137.4" y="337" width="121.19999999999999" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="198.0" y="357" font-size="18" font-weight="600" text-anchor="middle" fill="#235790">收尾控制连接</text>
+<path d="M304 431 L728 431" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="437.2" y="400" width="157.6" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="516.0" y="420" font-size="18" font-weight="600" text-anchor="middle" fill="#235790">恢复普通网络配置</text>
+<path d="M728 494 L304 494" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="437.2" y="463" width="157.6" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="516.0" y="483" font-size="18" font-weight="600" text-anchor="middle" fill="#235790">返回本次恢复结果</text>
+<rect x="39" y="529" width="742" height="42" rx="7" stroke="none" stroke-width="1.4" fill="#dae7eb"/>
+<text x="410" y="557" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">等待本轮延时与目标资源释放，重新开放普通路由</text>
+<path d="M92 620 L304 620" fill="none" stroke="#153346" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a153346)"/>
+<rect x="113.012" y="589" width="169.976" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="198.0" y="609" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">普通网段建连与 RA</text>
+<path d="M92 683 L304 683" fill="none" stroke="#153346" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a153346)"/>
+<rect x="118.10799999999999" y="652" width="159.78400000000002" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="198.0" y="672" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">普通请求，目标 B</text>
+<path d="M304 746 L516 746" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="339.20799999999997" y="715" width="141.584" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="410.0" y="735" font-size="18" font-weight="600" text-anchor="middle" fill="#235790">建连、RA、下发</text>
+<path d="M516 809 L304 809" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a006c62)"/>
+<rect x="375.608" y="778" width="68.78399999999999" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="410.0" y="798" font-size="18" font-weight="600" text-anchor="middle" fill="#006c62">B 应答</text>
+<path d="M304 872 L92 872" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#a235790)"/>
+<rect x="131.212" y="841" width="133.576" height="26" rx="0" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<text x="198.0" y="861" font-size="18" font-weight="600" text-anchor="middle" fill="#235790">返回 B 的响应</text>
+<rect x="27" y="947" width="766" height="43" rx="7" stroke="none" stroke-width="1.4" fill="#e5eef2"/>
+<text x="410" y="975" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">自动退出由 G 的保活计时触发，省去最前面的退出例程交互。</text>
+</svg>

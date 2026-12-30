@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 613" width="820" height="613" role="img" aria-labelledby="title description" lang="zh-CN"><title id="title">三通道 CANoe 台架</title><desc id="description">诊断仪与地址服务、两个目标、其他节点分布在三条独立硬件通道上，通过被测交换机相连。</desc>
+<defs><style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<marker id="a153346" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#153346"/></marker>
+<marker id="a006c62" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#006c62"/></marker>
+<marker id="a235790" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#235790"/></marker>
+<marker id="a924214" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#924214"/></marker>
+<marker id="a465f71" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11Z" fill="#465f71"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="613" rx="18" stroke="none" stroke-width="1.4" fill="#f6f9fa"/>
+<rect x="30" y="26" width="64" height="33" rx="7" stroke="none" stroke-width="1.4" fill="#153346"/>
+<text x="62" y="49" font-size="17" font-weight="700" text-anchor="middle" fill="white">图 08</text>
+<text x="112" y="51" font-size="24" font-weight="700" text-anchor="start" fill="#153346">三通道 CANoe 台架</text>
+<rect x="27" y="81" width="395" height="448" rx="10" stroke="#c5d4d8" stroke-width="1.4" fill="white"/>
+<rect x="577" y="81" width="217" height="448" rx="10" stroke="#c5d4d8" stroke-width="1.4" fill="white"/>
+<text x="225" y="119" font-size="21" font-weight="700" text-anchor="middle" fill="#153346">CANoe 仿真节点与应用通道</text>
+<text x="686" y="119" font-size="21" font-weight="700" text-anchor="middle" fill="#153346">被测交换机</text>
+<rect x="43" y="148" width="210" height="77" rx="10" stroke="#153346" stroke-width="1.4" fill="#e5eef2"/>
+<text x="148.0" y="181.5" font-size="20" font-weight="700" text-anchor="middle" fill="#153346">T 与 DHCP</text>
+<text x="148.0" y="207.5" font-size="17" font-weight="500" text-anchor="middle" fill="#153346">诊断与地址服务</text>
+<rect x="288" y="148" width="111" height="77" rx="10" stroke="#153346" stroke-width="1.4" fill="#e5eef2"/>
+<text x="343.5" y="193.5" font-size="20" font-weight="700" text-anchor="middle" fill="#153346">Eth 1</text>
+<path d="M253 187 H288" fill="none" stroke="#153346" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M399 187 H591" fill="none" stroke="#153346" stroke-width="3" stroke-linejoin="round"/>
+<rect x="591" y="148" width="187" height="77" rx="10" stroke="#153346" stroke-width="1.4" fill="#e5eef2"/>
+<text x="684.5" y="193.5" font-size="20" font-weight="700" text-anchor="middle" fill="#153346">D · 诊断口</text>
+<text x="493" y="175" font-size="17" font-weight="600" text-anchor="middle" fill="#153346">无标签</text>
+<rect x="43" y="254" width="210" height="77" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="148.0" y="287.5" font-size="20" font-weight="700" text-anchor="middle" fill="#006c62">A 与 B</text>
+<text x="148.0" y="313.5" font-size="17" font-weight="500" text-anchor="middle" fill="#006c62">独立 IP 和逻辑地址</text>
+<rect x="288" y="254" width="111" height="77" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="343.5" y="299.5" font-size="20" font-weight="700" text-anchor="middle" fill="#006c62">Eth 2</text>
+<path d="M253 293 H288" fill="none" stroke="#006c62" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M399 293 H591" fill="none" stroke="#006c62" stroke-width="3" stroke-linejoin="round"/>
+<rect x="591" y="254" width="187" height="77" rx="10" stroke="#006c62" stroke-width="1.4" fill="#ddf4ee"/>
+<text x="684.5" y="299.5" font-size="20" font-weight="700" text-anchor="middle" fill="#006c62">H · 目标口</text>
+<text x="493" y="281" font-size="17" font-weight="600" text-anchor="middle" fill="#006c62">VID 220</text>
+<rect x="43" y="360" width="210" height="77" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="148.0" y="393.5" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">N</text>
+<text x="148.0" y="419.5" font-size="17" font-weight="500" text-anchor="middle" fill="#235790">非直连节点</text>
+<rect x="288" y="360" width="111" height="77" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="343.5" y="405.5" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">Eth 3</text>
+<path d="M253 399 H288" fill="none" stroke="#235790" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M399 399 H591" fill="none" stroke="#235790" stroke-width="3" stroke-linejoin="round"/>
+<rect x="591" y="360" width="187" height="77" rx="10" stroke="#235790" stroke-width="1.4" fill="#e7f1ff"/>
+<text x="684.5" y="405.5" font-size="20" font-weight="700" text-anchor="middle" fill="#235790">X · 其他口</text>
+<text x="493" y="387" font-size="17" font-weight="600" text-anchor="middle" fill="#235790">VID 220</text>
+<rect x="591" y="463" width="187" height="46" rx="10" stroke="#153346" stroke-width="1.4" fill="#e5eef2"/>
+<text x="684.5" y="493.0" font-size="18" font-weight="700" text-anchor="middle" fill="#153346">M · 网关 MCU</text>
+<text x="45" y="493" font-size="17" font-weight="500" text-anchor="start" fill="#465f71">Trace 与日志同时保留三路和端口方向。</text>
+<rect x="27" y="549" width="766" height="43" rx="7" stroke="none" stroke-width="1.4" fill="#e5eef2"/>
+<text x="410" y="577" font-size="18" font-weight="600" text-anchor="middle" fill="#153346">硬件实际口号依台架映射。两条目标通道共用 H，N 通过独立 X 接入。</text>
+</svg>
