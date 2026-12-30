@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 596" width="760" height="596" role="img" aria-labelledby="title description" lang="zh-CN">
+<title id="title">以恢复时的路由激活请求作为零点</title>
+<desc id="description">成功样本的 DHCP ACK 提前约 406 毫秒到达，约 503 毫秒后收到路由激活响应。失败样本在等待中重新取址，两秒后仍未收到路由激活响应。约 475 毫秒是有条件推算的旧租约边界。</desc>
+<defs>
+<style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<marker id="a006c62" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 1L13 7L0 13Z" fill="#006c62"/></marker>
+<marker id="a255999" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 1L13 7L0 13Z" fill="#255999"/></marker>
+</defs>
+<rect width="760" height="596" fill="#f7faf9" rx="19"/>
+<text x="27" y="48" font-size="31" font-weight="700" fill="#153346" text-anchor="start">把两次路由激活请求对齐</text>
+<text x="28" y="86" font-size="22" font-weight="500" fill="#415e70" text-anchor="start">零点为普通网段发出 RA 请求的时刻，单位为毫秒</text>
+<path d="M45.0 147V489" stroke="#d2dfe2" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="45.0" y="133" font-size="20" font-weight="600" fill="#415e70" text-anchor="middle">-500</text>
+<path d="M178.0 147V489" stroke="#a4b9c2" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="178.0" y="133" font-size="20" font-weight="600" fill="#153346" text-anchor="middle">0</text>
+<path d="M311.0 147V489" stroke="#d2dfe2" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="311.0" y="133" font-size="20" font-weight="600" fill="#415e70" text-anchor="middle">+500</text>
+<path d="M444.0 147V489" stroke="#d2dfe2" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="444.0" y="133" font-size="20" font-weight="600" fill="#415e70" text-anchor="middle">+1000</text>
+<path d="M577.0 147V489" stroke="#d2dfe2" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="577.0" y="133" font-size="20" font-weight="600" fill="#415e70" text-anchor="middle">+1500</text>
+<path d="M710.0 147V489" stroke="#d2dfe2" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="710.0" y="133" font-size="20" font-weight="600" fill="#415e70" text-anchor="middle">+2000</text>
+<text x="28" y="181" font-size="25" font-weight="700" fill="#006c62" text-anchor="start">通过</text>
+<path d="M45 244H710" stroke="#b6ccce" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M178 244H311.8" stroke="#006c62" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="70.0" cy="244" r="8" fill="#006c62" stroke="white" stroke-width="2"/>
+<circle cx="178.0" cy="244" r="8" fill="#006c62" stroke="white" stroke-width="2"/>
+<circle cx="311.8" cy="244" r="8" fill="#006c62" stroke="white" stroke-width="2"/>
+<text x="27" y="227" font-size="21" font-weight="650" fill="#006c62" text-anchor="start">DHCP ACK</text>
+<text x="178" y="278" font-size="21" font-weight="600" fill="#153346" text-anchor="middle">RA 请求</text>
+<text x="311.8" y="221" font-size="22" font-weight="700" fill="#006c62" text-anchor="middle">RA 响应</text>
+<text x="28" y="313" font-size="22" font-weight="500" fill="#415e70" text-anchor="start">先看到 ACK，再建连，约 503 ms 后激活成功。</text>
+<path d="M28 339H732" stroke="#b4c9ce" stroke-width="1" stroke-linecap="round" fill="none"/>
+<text x="28" y="376" font-size="25" font-weight="700" fill="#a33c25" text-anchor="start">失败</text>
+<path d="M45 433H710" stroke="#b6ccce" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M178 433H710" stroke="#a33c25" stroke-width="4" stroke-linecap="round" fill="none"/>
+<circle cx="178.0" cy="433" r="8" fill="#a33c25" stroke="white" stroke-width="2"/>
+<circle cx="572.7" cy="433" r="8" fill="#a33c25" stroke="white" stroke-width="2"/>
+<circle cx="710.0" cy="433" r="8" fill="#a33c25" stroke="white" stroke-width="2"/>
+<path d="M304.4 378V387 M304.4 421V485" stroke="#8d5800" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<text x="304.4" y="366" font-size="22" font-weight="700" fill="#8d5800" text-anchor="middle">约 +475</text>
+<text x="304.4" y="413" font-size="22" font-weight="600" fill="#8d5800" text-anchor="middle">租约边界？</text>
+<text x="178" y="470" font-size="21" font-weight="600" fill="#153346" text-anchor="middle">RA 请求</text>
+<text x="548.7" y="411" font-size="22" font-weight="650" fill="#a33c25" text-anchor="middle">DHCP ACK</text>
+<text x="725" y="470" font-size="22" font-weight="700" fill="#a33c25" text-anchor="end">等待超时</text>
+<text x="26" y="528" font-size="23" font-weight="600" fill="#153346" text-anchor="start">等待中重新取址，连接关闭前未见 RA 响应。</text>
+<text x="26" y="565" font-size="22" font-weight="500" fill="#8d5800" text-anchor="start">虚线按旧租约推算，前提是后两次续租均未生效。</text>
+</svg>

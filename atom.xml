@@ -3,7 +3,7 @@
   <id>https://binkyle.github.io/</id>
   <title>孤星旅记</title>
   <subtitle>Bin 的工程探索与个人记录。沿着 AUTOSAR、车载网络与底层系统的脉络，在复杂系统中寻找秩序。</subtitle>
-  <updated>2026-12-14T09:59:14.428Z</updated>
+  <updated>2026-12-30T07:30:51.896Z</updated>
   <generator>@vuepress/plugin-feed</generator>
   <link rel="self" href="https://binkyle.github.io/atom.xml"/>
   <link rel="alternate" href="https://binkyle.github.io/"/>
@@ -12,6 +12,40 @@
   <category term="车载通信与网络"/>
   <category term="编程与软件工程"/>
   <category term="阅读与思考"/>
+  <entry>
+    <title type="text">DoIP 直连退出后，为什么 TCP 通了，诊断却没恢复？</title>
+    <id>https://binkyle.github.io/blog/Autosar/doip-direct-vlan-timeout.html</id>
+    <link href="https://binkyle.github.io/blog/Autosar/doip-direct-vlan-timeout.html"/>
+    <updated>2026-12-30T00:00:00.000Z</updated>
+    <summary type="html"><![CDATA[<p>CANoe 跑完 33 条用例，最后 12 条全红。第一条失败用了将近 29 秒，后面 11 条大多只跑了几毫秒。翻到第一个失败用例的末尾，最值得看的却是一条没有应用数据的 TCP ACK。</p>
+<p>诊断仪发出了 19 字节的 DoIP 路由激活请求。网关回的 ACK 确认号正好前进 19，接下来两秒，没有路由激活响应。等诊断仪主动关闭连接时，网关回了 RST。</p>
+<p>我最初怀疑交换机没有把诊断口切回普通 VLAN。可如果回程一直不通，刚才的三次握手和这条 ACK 又是怎么回来的？</p>
+]]></summary>
+    <content type="html"><![CDATA[<p>CANoe 跑完 33 条用例，最后 12 条全红。第一条失败用了将近 29 秒，后面 11 条大多只跑了几毫秒。翻到第一个失败用例的末尾，最值得看的却是一条没有应用数据的 TCP ACK。</p>
+<p>诊断仪发出了 19 字节的 DoIP 路由激活请求。网关回的 ACK 确认号正好前进 19，接下来两秒，没有路由激活响应。等诊断仪主动关闭连接时，网关回了 RST。</p>
+<p>我最初怀疑交换机没有把诊断口切回普通 VLAN。可如果回程一直不通，刚才的三次握手和这条 ACK 又是怎么回来的？</p>
+<!-- more -->
+<p>把两轮记录放在一起后，我发现成功的那轮也有 DHCP 重新取址。两轮真正值得比较的，是重新取址发生在路由激活<strong>之前</strong>，还是落在它的<strong>等待窗口里</strong>。</p>
+<p>这篇文章从台架接线和隔离判据讲起，再回到这 19 字节。项目名、逻辑地址、例程编号和网段已隐去。文中的时间来自实测，均以相应事件为起点。单目标直连、切换期限和保活规则属于这套系统的设计约定，不能直接套到其他 DoIP 系统。</p>
+<h2>1. 直连后，网关还要继续做什么</h2>
+<p>台架上有一块真实网关 G，诊断仪和三个诊断端点由 CANoe 仿真。A、B 是两个可选的逻辑目标，N 只经网关访问。一次只能选一个目标，退出后允许换另一个。</p>
+<p>普通模式下，诊断仪与 G 建立 TCP 连接，G 再用自己的下游连接访问目标。直连 B 后，交换机在二层转发诊断仪与 B 的以太网帧。诊断仪还要单独连接 G，用于保活、退出和访问其他节点。</p>
+<figure><img src="/assets/doip-direct/paths.svg" alt="诊断仪直连 B，同时连接网关 G。G 继续向 A 和 N 转发，停止向 B 转发。" tabindex="0" loading="lazy"><figcaption>诊断仪直连 B，同时连接网关 G。G 继续向 A 和 N 转发，停止向 B 转发。</figcaption></figure>
+<p>最容易写错的一条测试是“进入直连后，B 不应收到功能寻址”。在这个设计里，诊断仪可以在直连通道上给 B 发功能请求。需要禁止的是 <strong>G 再把同一类请求转给 B</strong>。</p>
+<p>我用两组激励来区分这两种行为。</p>
+<ol>
+<li>在诊断仪到 B 的连接上发送功能寻址的 <code>3E 80</code>。B 要能收到，诊断仪不等 UDS 正响应。</li>
+<li>在诊断仪到 G 的连接上发送功能寻址的 <code>3E 00</code>。观察 G 到 A、N 的流量，再检查 G 到 B 的连接和诊断计数。A、N 应收到，B 不应从 G 收到。</li>
+</ol>
+<p>两条命令都是 UDS TesterPresent。<code>3E 80</code> 设置了抑制正响应位，<code>3E 00</code> 适合做有回包的探测，期望看到 <code>7E 00</code>。抓包时要同时看 TCP 对端和 DoIP 的源、目标逻辑地址。网关转发时可能沿用原诊断仪的逻辑源地址，单看这个字段分不出报文走了哪条路。</p>
+<h3>一条报文里藏了两个响应</h3>
+<p>下面是一次直连 B 期间的实测。以诊断仪经 G 发出功能请求为零点，每条链路只选一个物理观测点。</p>
+<p>| 相对时间 | 路径 | 观察结果 |<br>
+|</p>
+]]></content>
+    <category term="嵌入式系统与 AUTOSAR"/>
+    <published>2026-12-30T00:00:00.000Z</published>
+  </entry>
   <entry>
     <title type="text">DoIP 0x01 路由激活故障复盘：AUTOSAR 配置、源码与 CANoe 验证</title>
     <id>https://binkyle.github.io/blog/Autosar/doip-routing-activation-0x01-debugging.html</id>
